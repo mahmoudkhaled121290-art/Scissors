@@ -1,0 +1,12 @@
+name: apk
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o maqas-android.zip && bash build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: maqas-apk
+          path: maqas.apk
